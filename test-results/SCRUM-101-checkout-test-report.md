@@ -7,6 +7,7 @@
 - **Planned scenarios:** 12
 - **Automated executions:** 36 (12 scenarios across Chromium, Firefox, and WebKit)
 - **Final automated results:** 27 passed, 9 failed, 0 blocked
+- **Latest rerun:** 2026-12-09 14:24 (+05:30), with the same results
 - **Overall status:** **FAIL** — three requirement-based scenarios failed consistently in all three browser projects.
 
 The primary checkout path works across all configured browsers, including mobile-sized layout checks. Exploratory and automated testing identified four product gaps: no cart-level total, special-character customer data is accepted, an empty cart can enter checkout, and overview Cancel returns to Products instead of the cart.
@@ -61,13 +62,13 @@ The suite is in `tests/saucedemo-checkout/` and was run against the `chromium`, 
 | Reject invalid checkout information | Fail | Fail | Fail |
 | **Total** | **9 pass / 3 fail** | **9 pass / 3 fail** | **9 pass / 3 fail** |
 
-**Final total:** 27 passed, 9 failed. The three failing scenarios reproduce application behavior that conflicts with the user story/business rules; test assertions were kept requirement-based.
+**Latest rerun total:** 27 passed, 9 failed. The three failing scenarios reproduce application behavior that conflicts with the user story/business rules; test assertions were kept requirement-based.
 
 ### Healing Activities
 
 The test-healer agent could not start because its requested model was unsupported. The three failure types were confirmed by manual exploration and consistent results in Chromium, Firefox, and WebKit. They are application behavior gaps, not selector or timing issues. No tests were weakened, skipped, or changed to hide the failures.
 
-No automation-only fixes were needed, so the initial run is also the final run.
+No automation-only fixes were needed. The 2026-12-09 rerun reproduced the same 27 passes and 9 failures.
 
 The planner agent invocation encountered the same unsupported-model limitation; the plan was created with the configured Playwright planner MCP tools. The cart-review test was generated with the Playwright generator MCP tools, using the observed locators and actions.
 
