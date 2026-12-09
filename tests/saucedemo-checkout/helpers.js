@@ -1,0 +1,31 @@
+const { expect } = require('@playwright/test');
+
+async function signInAndAddBackpack(page) {
+  await page.goto('https://www.saucedemo.com');
+  await page.locator('[data-test="username"]').fill('standard_user');
+  await page.locator('[data-test="password"]').fill('secret_sauce');
+  await page.locator('[data-test="login-button"]').click();
+  await expect(page).toHaveURL(/inventory\.html$/);
+  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  await page.locator('[data-test="shopping-cart-link"]').click();
+  await expect(page.getByText('Sauce Labs Backpack', { exact: true })).toBeVisible();
+}
+
+async function openCheckoutInfo(page) {
+  await page.locator('[data-test="checkout"]').click();
+  await expect(page).toHaveURL(/checkout-step-one\.html$/);
+}
+
+async function enterValidCheckoutInfo(page) {
+  await page.locator('[data-test="firstName"]').fill('QA');
+  await page.locator('[data-test="lastName"]').fill('Customer');
+  await page.locator('[data-test="postalCode"]').fill('12345');
+  await page.locator('[data-test="continue"]').click();
+  await expect(page).toHaveURL(/checkout-step-two\.html$/);
+}
+
+module.exports = {
+  enterValidCheckoutInfo,
+  openCheckoutInfo,
+  signInAndAddBackpack,
+};
